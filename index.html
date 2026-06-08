@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivadas Directas</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#FFD6E8,#D6F5FF,#E6D6FF);
+    min-height:100vh;
+}
+
+/* Pantalla Inicio */
+#inicio{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+#inicio h1{
+    font-size:3rem;
+    color:#6B5B95;
+    margin-bottom:20px;
+}
+
+#inicio h2{
+    color:#555;
+    margin-bottom:40px;
+}
+
+.btn{
+    padding:15px 35px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+#btnIniciar{
+    background:#A8E6CF;
+}
+
+/* Página principal */
+#principal{
+    display:none;
+    padding:30px;
+}
+
+header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+header h1{
+    color:#6B5B95;
+}
+
+.contenedor{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(0,0,0,.1);
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border-radius:12px;
+    border:2px solid #D6D6D6;
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+.botones{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.derivar{
+    background:#A8E6CF;
+}
+
+.borrar{
+    background:#FFD3B6;
+}
+
+.historial{
+    background:#D6CDEA;
+}
+
+#resultado{
+    margin-top:25px;
+    background:#F9F9F9;
+    padding:20px;
+    border-radius:15px;
+}
+
+#historialLista{
+    margin-top:20px;
+}
+
+.paso{
+    margin:8px 0;
+    padding:8px;
+    background:#EEF8FF;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA DE INICIO -->
+<section id="inicio">
+    <h1>DERIVADAS DIRECTAS</h1>
+    <h2>Alondra Pachuca Guerra</h2>
+
+    <button class="btn" id="btnIniciar">
+        Iniciar
+    </button>
+</section>
+
+<!-- PÁGINA PRINCIPAL -->
+<section id="principal">
+
+<header>
+    <h1>Calculadora de Derivadas Directas</h1>
+</header>
+
+<div class="contenedor">
+
+    <input type="text" id="funcion"
+    placeholder="Ejemplo: x^2">
+
+    <div class="botones">
+        <button class="btn derivar" onclick="derivar()">
+            Derivar
+        </button>
+
+        <button class="btn borrar" onclick="borrarTodo()">
+            Borrar
+        </button>
+
+        <button class="btn historial" onclick="mostrarHistorial()">
+            Historial
+        </button>
+    </div>
+
+    <div id="resultado"></div>
+
+    <div id="historialLista"></div>
+
+</div>
+</section>
+
+<script>
+
+let historial = [];
+
+/* Inicio */
+document.getElementById("btnIniciar").onclick = function(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("principal").style.display="block";
+}
+
+/* Derivar */
+function derivar(){
+
+    let f = document.getElementById("funcion").value.trim();
+
+    if(f===""){
+        alert("Escribe una función.");
+        return;
+    }
+
+    let derivada = "";
+
+    if(f==="x"){
+        derivada="1";
+    }
+    else if(f==="x^2"){
+        derivada="2x";
+    }
+    else if(f==="x^3"){
+        derivada="3x²";
+    }
+    else if(f==="x^4"){
+        derivada="4x³";
+    }
+    else{
+        derivada="n·x^(n-1) (regla general)";
+    }
+
+    historial.push(
+        "f(x)= " + f + " → f'(x)= " + derivada
+    );
+
+    document.getElementById("resultado").innerHTML=`
+
+    <h2>Procedimiento (10 pasos)</h2>
+
+    <div class="paso">Paso 1: Identificar la función.</div>
+    <div class="paso">Paso 2: Verificar si es una potencia.</div>
+    <div class="paso">Paso 3: Localizar el exponente.</div>
+    <div class="paso">Paso 4: Aplicar la regla de la potencia.</div>
+    <div class="paso">Paso 5: Multiplicar por el exponente.</div>
+    <div class="paso">Paso 6: Restar 1 al exponente.</div>
+    <div class="paso">Paso 7: Reescribir la expresión.</div>
+    <div class="paso">Paso 8: Simplificar términos semejantes.</div>
+    <div class="paso">Paso 9: Revisar el resultado obtenido.</div>
+    <div class="paso">Paso 10: Escribir la derivada final.</div>
+
+    <hr><br>
+
+    <h3>Función:</h3>
+    <p>${f}</p>
+
+    <h3>Derivada:</h3>
+    <p><strong>${derivada}</strong></p>
+    `;
+}
+
+/* Borrar */
+function borrarTodo(){
+    document.getElementById("funcion").value="";
+    document.getElementById("resultado").innerHTML="";
+}
+
+/* Historial */
+function mostrarHistorial(){
+
+    let texto="<h2>Historial</h2>";
+
+    if(historial.length===0){
+        texto+="<p>No hay operaciones registradas.</p>";
+    }
+    else{
+        historial.forEach((item,i)=>{
+            texto+=`<p>${i+1}. ${item}</p>`;
+        });
+    }
+
+    document.getElementById("historialLista").innerHTML=texto;
+}
+
+</script>
+
+</body>
+</html>
